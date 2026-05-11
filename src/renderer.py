@@ -21,7 +21,7 @@ class Renderer:
                 else:
                     self.stdscr.addch(r, c, '.')
         
-        self.stdscr.addch(height, 0, f'Score: {score}')
+        self.stdscr.addstr(height, 0, f'Score: {score}')
         self.stdscr.refresh()
 
     def draw_game_over(self, score):
@@ -31,8 +31,8 @@ class Renderer:
         game_over_text = 'GAME OVER'
         final_score_text = f'Final Score: {score}'
         
-        self.stdscr.addch(height // 2 - 1, (width - len(game_over_text)) // 2, game_over_text)
-        self.stdscr.addch(height // 2, (width - len(final_score_text)) // 2, final_score_text)
+        self.stdscr.addstr(height // 2 - 1, (width - len(game_over_text)) // 2, game_over_text)
+        self.stdscr.addstr(height // 2, (width - len(final_score_text)) // 2, final_score_text)
         self.stdscr.refresh()
         
         self.stdscr.getch()
